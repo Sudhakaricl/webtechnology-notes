@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>23IT404 Web Technology — IAE Prep Notes, Examples & Interactive Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="badge-code">23IT404</span>
+      <div>
+        <h1>Web Technology Study Portal</h1>
+        <p class="subtitle">Developed by Sudhakar N </p>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Modules</button>
+      <button class="filter-btn" data-filter="iae1">IAE-I (Mod I)</button>
+      <button class="filter-btn" data-filter="iae2">IAE-II (Mod II–III)</button>
+      <button class="filter-btn" data-filter="iae3">IAE-III (Mod IV–V)</button>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <h3>Syllabus Modules</h3>
+      <ul id="nav-list">
+        <li class="active" data-target="mod1" data-exams="iae1">
+          <small>MODULE I • CO1 • IAE-I</small>
+          <strong>Web Essentials, HTML & CSS</strong>
+        </li>
+        <li data-target="mod2" data-exams="iae2">
+          <small>MODULE II • CO2 • IAE-II</small>
+          <strong>Client-Side Scripting & Angular 6</strong>
+        </li>
+        <li data-target="mod3" data-exams="iae2">
+          <small>MODULE III • CO3 & CO4 • IAE-II</small>
+          <strong>Server-Side Scripting & PHP</strong>
+        </li>
+        <li data-target="mod4" data-exams="iae3">
+          <small>MODULE IV • CO5 • IAE-III</small>
+          <strong>Java Server Pages (JSP)</strong>
+        </li>
+        <li data-target="mod5" data-exams="iae3">
+          <small>MODULE V • CO6 • IAE-III</small>
+          <strong>XML and Web Services</strong>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content">
+
+      <!-- ==================== MODULE I ==================== -->
+      <section id="mod1" class="module-section active">
+        <div class="pill-row">
+          <span class="pill iae">IAE-I</span>
+          <span class="pill co">CO1 • Module I</span>
+        </div>
+        <h2>Module I: Web Essentials, HTML and CSS</h2>
+
+        <!-- Block Diagram & Architecture -->
+        <div class="diagram-card">
+          <h3>📐 Block Diagram & Architecture: HTTP Client-Server Communication & CSS Box Model</h3>
+          <svg viewBox="0 0 820 220" class="diagram-svg" role="img" aria-label="HTTP Client Server and CSS Box Model">
+            <rect x="15" y="35" width="150" height="140" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="90" y="75" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="14">Web Client</text>
+            <text x="90" y="98" text-anchor="middle" fill="#334155" font-size="11">(Browser)</text>
+            <text x="90" y="122" text-anchor="middle" fill="#1e40af" font-size="10">Builds DOM &amp; CSSOM</text>
+
+            <line x1="165" y1="75" x2="295" y2="75" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-g1)"/>
+            <text x="230" y="65" text-anchor="middle" font-weight="bold" fill="#15803d" font-size="11">HTTP Request (GET/POST)</text>
+
+            <line x1="295" y1="135" x2="165" y2="135" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-r1)"/>
+            <text x="230" y="155" text-anchor="middle" font-weight="bold" fill="#b91c1c" font-size="11">HTTP Response (200 OK)</text>
+
+            <rect x="295" y="35" width="155" height="140" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+            <text x="372" y="75" text-anchor="middle" font-weight="bold" fill="#92400e" font-size="14">Web Server</text>
+            <text x="372" y="98" text-anchor="middle" fill="#334155" font-size="11">(Apache / Tomcat)</text>
+            <text x="372" y="122" text-anchor="middle" fill="#92400e" font-size="10">Returns HTML/CSS/JS</text>
+
+            <line x1="475" y1="15" x2="475" y2="205" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="2"/>
+
+            <rect x="500" y="15" width="300" height="190" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="4"/>
+            <text x="650" y="33" text-anchor="middle" font-weight="bold" fill="#334155" font-size="11">MARGIN (Outer Space)</text>
+            <rect x="525" y="42" width="250" height="145" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <text x="650" y="59" text-anchor="middle" font-weight="bold" fill="#92400e" font-size="11">BORDER</text>
+            <rect x="550" y="68" width="200" height="102" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+            <text x="650" y="84" text-anchor="middle" font-weight="bold" fill="#166534" font-size="11">PADDING (Inner Space)</text>
+            <rect x="578" y="93" width="144" height="60" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="650" y="127" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="12">CONTENT (Width × Height)</text>
+
+            <defs>
+              <marker id="arrow-g1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#16a34a"/></marker>
+              <marker id="arrow-r1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#dc2626"/></marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="topic-grid">
+          <div class="topic-card">
+            <h3>1. Clients, Servers and Communication</h3>
+            <p>In web architecture, a <strong>Client</strong> (such as Chrome, Firefox, or a mobile app) initiates communication by requesting resources, while a <strong>Server</strong> (such as Apache, Nginx, or Tomcat) continuously listens on TCP port <code>80</code> (HTTP) or <code>443</code> (HTTPS) to process and return those resources.</p>
+            <ul>
+              <li><strong>Step-by-Step Communication:</strong> (1) User enters a URL &rarr; (2) Browser queries a <strong>DNS Server</strong> to translate the domain into an IP address &rarr; (3) Browser establishes a <strong>TCP/IP</strong> connection via a 3-way handshake &rarr; (4) Browser sends an HTTP request &rarr; (5) Server sends back an HTTP response.</li>
+            </ul>
+            <pre class="code-ex">URL: https://www.college.edu:443/it/notes.html
+Protocol: https | Domain: www.college.edu | Port: 443 | Path: /it/notes.html</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>2. WWW (World Wide Web)</h3>
+            <p>The <strong>World Wide Web (WWW)</strong>, invented by Tim Berners-Lee in 1989, is a global, distributed information space of interlinked hypertext documents and multimedia resources accessed over the Internet.</p>
+            <ul>
+              <li><strong>Three Core Pillars of WWW:</strong>
+                <br>1. <strong>URL (Uniform Resource Locator):</strong> Unique address identifying every resource on the web.
+                <br>2. <strong>HTTP/HTTPS:</strong> Stateless application-layer transfer protocol governing client-server exchange.
+                <br>3. <strong>HTML:</strong> Standard document format enabling hyperlinks (<code>&lt;a href="..."&gt;</code>) between pages.</li>
+            </ul>
+            <pre class="code-ex">Internet = Physical global network of routers &amp; cables
+WWW      = Software service (web pages) running on top of the Internet</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>3. HTTP Request and Response Message</h3>
+            <p>HTTP is a stateless request-response protocol where every message has a start line, header fields, an empty line, and an optional message body.</p>
+            <ul>
+              <li><strong>HTTP Request:</strong> Uses methods like <code>GET</code> (fetch data via URL query string) or <code>POST</code> (submit form payload securely in body).</li>
+              <li><strong>HTTP Response:</strong> Returns a 3-digit status code: <code>200 OK</code> (Success), <code>301 Moved</code> (Redirect), <code>404 Not Found</code> (Client Error), <code>500 Internal Server Error</code>.</li>
+            </ul>
+            <pre class="code-ex">// HTTP Request Example
+GET /index.html HTTP/1.1
+Host: www.example.com
+Accept: text/html
+
+// HTTP Response Example
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+
+&lt;html&gt;&lt;body&gt;Hello Student&lt;/body&gt;&lt;/html&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>4. Markup Languages & Introduction to HTML</h3>
+            <p>A <strong>Markup Language</strong> uses embedded tags to annotate plain text so software knows how to structure, format, or interpret data (e.g., SGML, HTML, XML).</p>
+            <ul>
+              <li><strong>Introduction to HTML:</strong> <em>HyperText Markup Language</em> is the standard markup language for web pages. "HyperText" refers to links connecting pages, and "Markup" refers to tags defining headings, paragraphs, images, and forms.</li>
+            </ul>
+            <pre class="code-ex">&lt;p&gt;Markup tags wrap content to give it structure.&lt;/p&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>5. Basic HTML Syntax and Semantics</h3>
+            <p>Every HTML document follows a strict hierarchical tree structure (DOM) with opening tags, attributes (<code>name="value"</code>), content, and closing tags.</p>
+            <ul>
+              <li><strong>Semantics:</strong> Semantic tags clearly describe their meaning to both browsers and screen readers (e.g., <code>&lt;strong&gt;</code> for importance, <code>&lt;nav&gt;</code> for navigation) rather than generic non-semantic containers (<code>&lt;div&gt;, &lt;span&gt;</code>).</li>
+            </ul>
+            <pre class="code-ex">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;&lt;title&gt;23IT404&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1 id="main-title"&gt;Welcome&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>6. Fundamental HTML Elements</h3>
+            <p>Fundamental elements build text, links, media, and layout blocks inside the <code>&lt;body&gt;</code>:</p>
+            <ul>
+              <li><strong>Headings & Text:</strong> <code>&lt;h1&gt;</code> (largest) to <code>&lt;h6&gt;</code> (smallest), <code>&lt;p&gt;</code> (paragraph), <code>&lt;br&gt;</code> (line break), <code>&lt;hr&gt;</code> (horizontal rule).</li>
+              <li><strong>Links & Images:</strong> <code>&lt;a href="url" target="_blank"&gt;</code> creates hyperlinks; <code>&lt;img src="logo.png" alt="Logo"&gt;</code> embeds images.</li>
+            </ul>
+            <pre class="code-ex">&lt;h2&gt;Department of IT&lt;/h2&gt;
+&lt;p&gt;Visit &lt;a href="https://annauniv.edu"&gt;University Portal&lt;/a&gt;&lt;/p&gt;
+&lt;img src="campus.jpg" alt="College Campus" width="200"&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>7. Lists & Tables</h3>
+            <ul>
+              <li><strong>Lists:</strong> Ordered (<code>&lt;ol&gt;</code> for numbered steps), Unordered (<code>&lt;ul&gt;</code> for bulleted items), and Description lists (<code>&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;</code> for term-definition pairs).</li>
+              <li><strong>Tables:</strong> Organize tabular data using <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> (row), <code>&lt;th&gt;</code> (header cell), and <code>&lt;td&gt;</code> (data cell), with <code>colspan</code> and <code>rowspan</code> for merging cells.</li>
+            </ul>
+            <pre class="code-ex">&lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;/ul&gt;
+&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Code&lt;/th&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;23IT404&lt;/td&gt;&lt;td&gt;Web Tech&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>8. Frames & Forms</h3>
+            <ul>
+              <li><strong>Frames:</strong> Inline frames (<code>&lt;iframe&gt;</code>) embed another independent HTML document or video inside a rectangular region of the current page.</li>
+              <li><strong>Forms:</strong> <code>&lt;form action="login.php" method="POST"&gt;</code> collects user inputs using <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;textarea&gt;</code>.</li>
+            </ul>
+            <pre class="code-ex">&lt;iframe src="notice.html" width="300" height="100"&gt;&lt;/iframe&gt;
+&lt;form action="/register" method="POST"&gt;
+  &lt;input type="text" name="user" placeholder="Name" required&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>9. Introduction to HTML 5.0</h3>
+            <p><strong>HTML 5.0</strong> modernized web development with semantic page structure, native multimedia without plugins, and rich client-side APIs:</p>
+            <ul>
+              <li><strong>Semantic Layout:</strong> <code>&lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, &lt;footer&gt;</code>.</li>
+              <li><strong>Media, Graphics & Inputs:</strong> <code>&lt;audio&gt;, &lt;video&gt;, &lt;canvas&gt;</code>, input types (<code>email, date, number, range, color</code>), and <code>localStorage</code>.</li>
+            </ul>
+            <pre class="code-ex">&lt;video width="320" controls&gt;
+  &lt;source src="lecture.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+&lt;input type="date" name="examDate"&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>10. CSS: Features, Syntax, Cascading Types & Inheritance</h3>
+            <ul>
+              <li><strong>Features & Syntax:</strong> Controls layout, colors, and responsive design across multiple pages via <code>selector { property: value; }</code>.</li>
+              <li><strong>Cascading Types (Highest to Lowest Priority):</strong>
+                <br>1. <strong>Inline:</strong> <code>&lt;p style="color:red;"&gt;</code>
+                <br>2. <strong>Internal:</strong> <code>&lt;style&gt;p { color:blue; }&lt;/style&gt;</code>
+                <br>3. <strong>External:</strong> <code>&lt;link rel="stylesheet" href="app.css"&gt;</code></li>
+              <li><strong>Inheritance:</strong> Child tags inherit text properties (<code>color, font-family</code>) from parents, whereas box properties (<code>margin, border</code>) do not inherit.</li>
+            </ul>
+            <pre class="code-ex">/* External CSS Rule */
+body { font-family: Arial; color: #1e293b; } /* Inherited by &lt;p&gt; */</pre>
+          </div>
+
+          <div class="topic-card full-span">
+            <h3>11. CSS Text Properties, Selectors, Box Model & Other Style Properties</h3>
+            <ul>
+              <li><strong>Selectors:</strong> Universal (<code>*</code>), Element (<code>p</code>), Class (<code>.btn</code>), ID (<code>#header</code>), Descendant (<code>div p</code>), Child (<code>div &gt; p</code>), Attribute (<code>input[type="email"]</code>), and Pseudo-class (<code>a:hover</code>).</li>
+              <li><strong>Text Properties:</strong> <code>color, font-family, font-size, font-weight, text-align, text-decoration, text-transform, line-height, letter-spacing</code>.</li>
+              <li><strong>Box Model & Other Style Properties:</strong> Total element width = <code>width + padding-left + padding-right + border-left + border-right + margin-left + margin-right</code>. Other essential properties include <code>display</code> (<code>block, inline, flex, grid</code>), <code>position</code> (<code>static, relative, absolute, fixed</code>), and <code>background</code>.</li>
+            </ul>
+            <pre class="code-ex">.card {
+  width: 300px;
+  padding: 15px;          /* Inner space */
+  border: 2px solid blue; /* Border thickness */
+  margin: 20px;           /* Outer space */
+  text-align: center;
+  display: flex;
+}</pre>
+          </div>
+        </div>
+
+        <!-- Interactive Demo 1 -->
+        <div class="demo-box">
+          <div class="demo-header">
+            <div>
+              <h3>🧪 Interactive Demo 1: HTML5 Elements, Table & CSS Box Model Sandbox</h3>
+              <p>Modify the HTML/CSS below to test padding, borders, selectors, or HTML5 inputs. <strong>Refreshing resets to defaults.</strong></p>
+            </div>
+            <span class="reset-tag">Auto-Resets on Refresh</span>
+          </div>
+          <textarea id="demo-mod1" rows="9"><style>
+  .box-demo {
+    background: #eff6ff;
+    border: 3px solid #2563eb;
+    padding: 16px;
+    margin: 8px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+  }
+</style>
+<div class="box-demo">
+  <h4>23IT404 HTML5 &amp; CSS Box Model Preview</h4>
+  <p>Edit <b>padding</b>, <b>border</b>, or <b>background</b> above and click Run!</p>
+  <input type="email" placeholder="student@college.edu" />
+</div></textarea>
+          <div class="btn-row">
+            <button class="btn-run" onclick="runHTML('demo-mod1', 'out-mod1')">▶ Run Live Output</button>
+            <button class="btn-reset" onclick="resetDemo('demo-mod1', 'out-mod1')">↺ Reset Now</button>
+          </div>
+          <div class="output-area" id="out-mod1"></div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE II ==================== -->
+      <section id="mod2" class="module-section">
+        <div class="pill-row">
+          <span class="pill iae">IAE-II</span>
+          <span class="pill co">CO2 • Module II</span>
+        </div>
+        <h2>Module II: Client-Side Scripting (JavaScript, Angular 6.0 & Bootstrap)</h2>
+
+        <!-- Architecture Diagram -->
+        <div class="diagram-card">
+          <h3>📐 Architecture Diagram: Angular 6.0 Module, Component & Service Data Flow</h3>
+          <svg viewBox="0 0 820 210" class="diagram-svg" role="img" aria-label="Angular 6 Architecture">
+            <rect x="20" y="15" width="780" height="180" rx="12" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="6,4"/>
+            <text x="410" y="36" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="13">Angular Root Module (@NgModule — AppModule)</text>
+
+            <rect x="50" y="60" width="190" height="110" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="145" y="88" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="13">HTML Template (View)</text>
+            <text x="145" y="110" text-anchor="middle" fill="#334155" font-size="11">{{ interpolation }}</text>
+            <text x="145" y="128" text-anchor="middle" fill="#334155" font-size="11">*ngFor / *ngIf Directives</text>
+            <text x="145" y="146" text-anchor="middle" fill="#334155" font-size="11">[(ngModel)] Two-Way</text>
+
+            <line x1="240" y1="95" x2="315" y2="95" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr-g2)"/>
+            <text x="277" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">Events (click)</text>
+
+            <line x1="315" y1="135" x2="240" y2="135" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-b2)"/>
+            <text x="277" y="152" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">Property [value]</text>
+
+            <rect x="315" y="60" width="210" height="110" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="420" y="88" text-anchor="middle" font-weight="bold" fill="#92400e" font-size="13">@Component (TypeScript)</text>
+            <text x="420" y="110" text-anchor="middle" fill="#334155" font-size="11">Properties &amp; Methods</text>
+            <text x="420" y="128" text-anchor="middle" fill="#334155" font-size="11">Lifecycle Hooks (ngOnInit)</text>
+            <text x="420" y="146" text-anchor="middle" fill="#334155" font-size="11">Controls View Logic</text>
+
+            <line x1="595" y1="115" x2="525" y2="115" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-p2)"/>
+            <text x="560" y="103" text-anchor="middle" font-size="10" font-weight="bold" fill="#6d28d9">Injector (DI)</text>
+
+            <rect x="595" y="60" width="180" height="110" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+            <text x="685" y="88" text-anchor="middle" font-weight="bold" fill="#5b21b6" font-size="13">@Injectable Service</text>
+            <text x="685" y="110" text-anchor="middle" fill="#334155" font-size="11">Shared Business Logic</text>
+            <text x="685" y="128" text-anchor="middle" fill="#334155" font-size="11">HttpClient REST Calls</text>
+            <text x="685" y="146" text-anchor="middle" fill="#334155" font-size="11">eCart / Auth State</text>
+
+            <defs>
+              <marker id="arr-g2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#16a34a"/></marker>
+              <marker id="arr-b2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2563eb"/></marker>
+              <marker id="arr-p2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#7c3aed"/></marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="topic-grid">
+          <div class="topic-card">
+            <h3>1. JavaScript Introduction</h3>
+            <p><strong>JavaScript (JS)</strong> is an interpreted, high-level, event-driven scripting language executed inside the browser's JS engine (e.g., Chrome V8). It adds interactivity, validates user forms locally before submission, and dynamically modifies HTML/CSS via the <strong>Document Object Model (DOM)</strong>.</p>
+            <pre class="code-ex">&lt;button onclick="document.getElementById('msg').innerHTML='Clicked!'"&gt;
+  Click Me
+&lt;/button&gt;
+&lt;p id="msg"&gt;&lt;/p&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>2. Variable & Data Types</h3>
+            <ul>
+              <li><strong>Variables:</strong> <code>var</code> (function-scoped, legacy), <code>let</code> (block-scoped, value can change), and <code>const</code> (block-scoped, cannot be reassigned).</li>
+              <li><strong>Data Types:</strong> <em>Primitive</em>: <code>Number</code> (<code>42, 3.14</code>), <code>String</code> (<code>"IT"</code>), <code>Boolean</code> (<code>true/false</code>), <code>Undefined</code>, <code>Null</code>, <code>Symbol</code>; <em>Non-Primitive</em>: <code>Object, Array, Function</code>.</li>
+            </ul>
+            <pre class="code-ex">const courseCode = "23IT404"; // String
+let credits = 4;              // Number
+let isCore = true;            // Boolean
+console.log(typeof credits);  // "number"</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>3. Operators and Literals</h3>
+            <ul>
+              <li><strong>Operators:</strong> Arithmetic (<code>+ - * / % **</code>), Comparison (<code>==</code> compares value after type conversion; <code>===</code> compares both value and data type), Logical (<code>&amp;&amp;, ||, !</code>), and Ternary (<code>condition ? trueVal : falseVal</code>).</li>
+              <li><strong>Literals:</strong> Fixed constant values in source code—Numeric (<code>95</code>), String (<code>'Web'</code>), Template literals (<code>`Score: ${95}`</code>), Array (<code>[1, 2]</code>), and Object literals (<code>{a: 1}</code>).</li>
+            </ul>
+            <pre class="code-ex">console.log(5 == "5");   // true  (loose equality)
+console.log(5 === "5");  // false (strict equality)
+let status = (marks >= 50) ? "Pass" : "Fail";</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>4. Functions</h3>
+            <p>Functions encapsulate reusable logic. JavaScript supports traditional function declarations, anonymous function expressions, modern ES6 arrow functions, and callback functions.</p>
+            <pre class="code-ex">// 1. Function Declaration
+function add(a, b) { return a + b; }
+
+// 2. ES6 Arrow Function
+const multiply = (a, b) =&gt; a * b;
+
+console.log(add(4, 5), multiply(4, 5)); // 9, 20</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>5. Objects</h3>
+            <p>An <strong>Object</strong> is a standalone entity holding properties (<code>key: value</code> pairs) and methods (functions attached to the object). Accessed via dot notation or bracket notation.</p>
+            <pre class="code-ex">const student = {
+  regNo: "23IT101",
+  name: "Karthik",
+  greet() { return "Hello " + this.name; }
+};
+console.log(student.regNo, student.greet());</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>6. Arrays</h3>
+            <p>An <strong>Array</strong> is an ordered, zero-indexed collection capable of storing heterogeneous values along with built-in functional iteration methods.</p>
+            <pre class="code-ex">const scores = [60, 85, 40, 92];
+scores.push(75); // Adds 75 to end
+const passed = scores.filter(s =&gt; s &gt;= 50); // [60, 85, 92, 75]
+const doubled = passed.map(s =&gt; s * 2);</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>7. Built-in Objects</h3>
+            <p>JavaScript provides ready-to-use built-in objects for common operations:</p>
+            <ul>
+              <li><code>Math</code>: <code>Math.max(10, 20)</code>, <code>Math.floor(4.9)</code>, <code>Math.random()</code></li>
+              <li><code>Date</code>: <code>new Date().toLocaleDateString()</code></li>
+              <li><code>String</code>: <code>"WebTech".toUpperCase()</code>, <code>.slice(0, 3)</code></li>
+              <li><code>JSON</code>: <code>JSON.stringify(obj)</code> and <code>JSON.parse(str)</code></li>
+            </ul>
+            <pre class="code-ex">const dice = Math.floor(Math.random() * 6) + 1;
+const today = new Date().getFullYear();</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>8. Angular 6.0: Introduction, Needs & Evolution</h3>
+            <ul>
+              <li><strong>Introduction & Needs:</strong> Google's TypeScript-based framework for building <strong>Single Page Applications (SPAs)</strong>. Needed because vanilla JS becomes hard to maintain in large apps; Angular provides modular architecture, two-way binding, and dependency injection.</li>
+              <li><strong>Evolution:</strong> AngularJS 1.x (2010, JS + MVC) &rarr; Angular 2 (2016, complete TypeScript rewrite) &rarr; Angular 4/5 &rarr; <strong>Angular 6.0</strong> (2018: added RxJS 6, Angular Elements, <code>ng update</code>, and <code>ng add</code>).</li>
+            </ul>
+          </div>
+
+          <div class="topic-card">
+            <h3>9. Angular 6.0: Features, Setup & Configuration</h3>
+            <ul>
+              <li><strong>Features:</strong> Two-way data binding (<code>[(ngModel)]</code>), Structural directives (<code>*ngIf, *ngFor</code>), Pipes (<code>{{ price | currency }}</code>), Dependency Injection, and Client-side Routing.</li>
+              <li><strong>Setup & Configuration:</strong>
+                <br>1. <code>npm install -g @angular/cli</code>
+                <br>2. <code>ng new ecart-app</code>
+                <br>3. <code>cd ecart-app &amp;&amp; ng serve</code> (starts dev server at <code>http://localhost:4200</code>).
+                <br>Key config files: <code>angular.json</code> (CLI build settings), <code>package.json</code> (npm libraries), <code>tsconfig.json</code> (TypeScript compiler rules).</li>
+            </ul>
+          </div>
+
+          <div class="topic-card">
+            <h3>10. Angular Components & Modules + Bootstrap Framework</h3>
+            <ul>
+              <li><strong>Modules & Components:</strong> <code>@NgModule</code> declares and groups components/services (root: <code>AppModule</code>). <code>@Component</code> controls a view via its TypeScript class, HTML template, and CSS.</li>
+              <li><strong>Bootstrap Framework:</strong> Mobile-first responsive CSS/JS framework featuring a <strong>12-column Flexbox Grid</strong> (<code>.container, .row, .col-md-6</code>) and ready-made UI widgets (Navbar, Cards, Modals, Buttons).</li>
+            </ul>
+            <pre class="code-ex">// Angular Component Example
+@Component({ selector: 'app-cart', template: '&lt;h3&gt;{{title}}&lt;/h3&gt;' })
+export class CartComponent { title = 'My eCart'; }</pre>
+          </div>
+        </div>
+
+        <!-- Interactive Demo 2 -->
+        <div class="demo-box">
+          <div class="demo-header">
+            <div>
+              <h3>🧪 Interactive Demo 2: JavaScript Objects, Arrays & Built-in Methods</h3>
+              <p>Edit the eCart array objects or discount percentage below and run the script.</p>
+            </div>
+            <span class="reset-tag">Auto-Resets on Refresh</span>
+          </div>
+          <textarea id="demo-mod2" rows="8">const eCart = [
+  { item: "Web Technology Book", price: 550, qty: 1 },
+  { item: "Wireless Mouse", price: 450, qty: 2 },
+  { item: "Lab Record", price: 120, qty: 2 }
+];
+const discountPercent = 10;
+
+const subtotal = eCart.reduce((sum, p) => sum + (p.price * p.qty), 0);
+const finalTotal = Math.round(subtotal - (subtotal * discountPercent / 100));
+
+return `Date: ${new Date().toDateString()} | Items: ${eCart.length} | Subtotal: ₹${subtotal} | Payable (${discountPercent}% off): ₹${finalTotal}`;</textarea>
+          <div class="btn-row">
+            <button class="btn-run" onclick="runJS('demo-mod2', 'out-mod2')">▶ Execute JavaScript</button>
+            <button class="btn-reset" onclick="resetDemo('demo-mod2', 'out-mod2')">↺ Reset Now</button>
+          </div>
+          <div class="output-area mono" id="out-mod2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE III ==================== -->
+      <section id="mod3" class="module-section">
+        <div class="pill-row">
+          <span class="pill iae">IAE-II</span>
+          <span class="pill co">CO3 & CO4 • Module III</span>
+        </div>
+        <h2>Module III: Server-Side Scripting (Servlets, Node.js, AJAX & PHP)</h2>
+
+        <!-- Flowchart & Architecture -->
+        <div class="diagram-card">
+          <h3>📐 Flowchart & Architecture: Java Servlet Lifecycle & AJAX Asynchronous Flow</h3>
+          <svg viewBox="0 0 820 215" class="diagram-svg" role="img" aria-label="Servlet Lifecycle and AJAX Flow">
+            <text x="200" y="22" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="12">Java Servlet Lifecycle (Web Container)</text>
+            
+            <rect x="20" y="45" width="95" height="50" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="67" y="68" text-anchor="middle" font-weight="bold" font-size="11" fill="#1e3a8a">1. Load &amp;</text>
+            <text x="67" y="82" text-anchor="middle" font-size="10" fill="#1e3a8a">Instantiate</text>
+
+            <line x1="115" y1="70" x2="145" y2="70" stroke="#334155" stroke-width="2" marker-end="url(#arr-s3)"/>
+
+            <rect x="145" y="45" width="95" height="50" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="192" y="68" text-anchor="middle" font-weight="bold" font-size="11" fill="#166534">2. init()</text>
+            <text x="192" y="82" text-anchor="middle" font-size="10" fill="#166534">(Called Once)</text>
+
+            <line x1="240" y1="70" x2="270" y2="70" stroke="#334155" stroke-width="2" marker-end="url(#arr-s3)"/>
+
+            <rect x="270" y="38" width="125" height="64" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="332" y="62" text-anchor="middle" font-weight="bold" font-size="11" fill="#92400e">3. service()</text>
+            <text x="332" y="77" text-anchor="middle" font-size="10" fill="#92400e">doGet() / doPost()</text>
+            <text x="332" y="91" text-anchor="middle" font-size="9" fill="#92400e">(Multi-threaded)</text>
+
+            <line x1="332" y1="102" x2="332" y2="138" stroke="#334155" stroke-width="2" marker-end="url(#arr-s3)"/>
+
+            <rect x="270" y="138" width="125" height="50" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="332" y="161" text-anchor="middle" font-weight="bold" font-size="11" fill="#991b1b">4. destroy()</text>
+            <text x="332" y="175" text-anchor="middle" font-size="10" fill="#991b1b">(Before Unload)</text>
+
+            <line x1="420" y1="15" x2="420" y2="200" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="2"/>
+
+            <text x="620" y="22" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="12">AJAX Asynchronous Model (Partial Page Update)</text>
+            <rect x="445" y="45" width="140" height="135" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="515" y="75" text-anchor="middle" font-weight="bold" font-size="12" fill="#1e3a8a">Browser UI</text>
+            <text x="515" y="98" text-anchor="middle" font-size="10" fill="#334155">JS XMLHttpRequest</text>
+            <text x="515" y="116" text-anchor="middle" font-size="10" fill="#334155">or fetch() API</text>
+            <text x="515" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">Updates DOM Region</text>
+
+            <line x1="585" y1="80" x2="665" y2="80" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-s3)"/>
+            <text x="625" y="71" text-anchor="middle" font-size="9" font-weight="bold" fill="#166534">Async Request</text>
+
+            <line x1="665" y1="135" x2="585" y2="135" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-s3)"/>
+            <text x="625" y="150" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">JSON / XML Data</text>
+
+            <rect x="665" y="45" width="135" height="135" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="732" y="85" text-anchor="middle" font-weight="bold" font-size="12" fill="#5b21b6">Server</text>
+            <text x="732" y="106" text-anchor="middle" font-size="10" fill="#334155">PHP / Node.js /</text>
+            <text x="732" y="122" text-anchor="middle" font-size="10" fill="#334155">Java Servlet + DB</text>
+
+            <defs>
+              <marker id="arr-s3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#334155"/></marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="topic-grid">
+          <div class="topic-card">
+            <h3>1. Server-Side Programming & Java Servlets Architecture Overview</h3>
+            <p><strong>Server-Side Programming</strong> runs on the backend server to enforce security, interact with databases, and generate customized responses per user. <strong>Java Servlets</strong> are server-side Java programs managed by a <strong>Web Container</strong> (such as Apache Tomcat).</p>
+            <ul>
+              <li><strong>Why Servlets Beat CGI:</strong> Traditional CGI creates a separate heavy OS process for every incoming user request, exhausting RAM. Servlets load once into the JVM and spawn lightweight threads per request.</li>
+            </ul>
+          </div>
+
+          <div class="topic-card">
+            <h3>2. Servlet Life Cycle & Generating Dynamic Content</h3>
+            <ul>
+              <li><strong>Life Cycle:</strong> <code>init()</code> (called once on startup) &rarr; <code>service()</code> / <code>doGet()</code> / <code>doPost()</code> (called for every request) &rarr; <code>destroy()</code> (called once before unloading).</li>
+              <li><strong>Generating Dynamic Content:</strong> Uses <code>HttpServletRequest</code> to read form values and <code>HttpServletResponse</code> to write HTML back to the client.</li>
+            </ul>
+            <pre class="code-ex">public class WelcomeServlet extends HttpServlet {
+  protected void doGet(HttpServletRequest req, HttpServletResponse res)
+      throws IOException {
+    res.setContentType("text/html");
+    String user = req.getParameter("username");
+    res.getWriter().println("&lt;h2&gt;Welcome, " + user + "&lt;/h2&gt;");
+  }
+}</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>3. Node.js</h3>
+            <p><strong>Node.js</strong> is an open-source, cross-platform JavaScript runtime built on Chrome's V8 engine that allows running JavaScript on the server.</p>
+            <ul>
+              <li><strong>Core Architecture:</strong> Single-threaded, <strong>event-driven, non-blocking I/O</strong> model. Instead of waiting for slow database or file reads, Node registers a callback on the Event Loop and continues serving other clients.</li>
+            </ul>
+            <pre class="code-ex">const http = require('http');
+http.createServer((req, res) =&gt; {
+  res.writeHead(200, {'Content-Type': 'text/plain'});
+  res.end('Hello from Node.js Server!');
+}).listen(3000);</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>4. AJAX (Asynchronous JavaScript and XML)</h3>
+            <p><strong>AJAX</strong> enables web pages to send and receive data from a server asynchronously in the background and update specific parts of the DOM without reloading the entire page.</p>
+            <pre class="code-ex">// Using XMLHttpRequest
+const xhr = new XMLHttpRequest();
+xhr.open("GET", "weather.php?city=Erode", true);
+xhr.onload = () =&gt; {
+  if (xhr.status === 200) {
+    document.getElementById("temp").innerText = xhr.responseText;
+  }
+};
+xhr.send();</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>5. PHP: Variables, Data Types & Operators</h3>
+            <p><strong>PHP (Hypertext Preprocessor)</strong> is a server-side scripting language executed inside <code>&lt;?php ... ?&gt;</code> tags before HTML is sent to the browser.</p>
+            <ul>
+              <li><strong>Variables & Data Types:</strong> Variables begin with <code>$</code> (e.g., <code>$marks = 88;</code>) and are dynamically typed (<code>int, float, string, bool, array, object, NULL</code>).</li>
+              <li><strong>Operators:</strong> Arithmetic (<code>+ - * / %</code>), String concatenation (<code>.</code>), Comparison (<code>==, ===, !=, &lt;=&gt;</code>), and Logical (<code>&amp;&amp;, ||, !</code>).</li>
+            </ul>
+            <pre class="code-ex">&lt;?php
+  $course = "Web Tech";
+  $code = 23404;
+  echo "Subject: " . $course . " (" . $code . ")";
+?&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>6. PHP: Control Structures & Functions</h3>
+            <ul>
+              <li><strong>Control Structures:</strong> Conditional branching (<code>if, elseif, else, switch</code>) and iteration loops (<code>while, do-while, for, foreach ($items as $k =&gt; $v)</code>).</li>
+              <li><strong>Functions:</strong> Reusable blocks defined with <code>function</code> supporting default parameters, pass-by-reference (<code>&amp;$var</code>), and return values.</li>
+            </ul>
+            <pre class="code-ex">&lt;?php
+  function calculateGrade($marks) {
+    if ($marks &gt;= 90) return "O Grade";
+    elseif ($marks &gt;= 50) return "Pass";
+    else return "Reappear";
+  }
+  echo calculateGrade(92); // Outputs: O Grade
+?&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Interactive Demo 3 -->
+        <div class="demo-box">
+          <div class="demo-header">
+            <div>
+              <h3>🧪 Interactive Demo 3: AJAX Weather Fetch & PHP API Simulator</h3>
+              <p>Modify the city or temperature unit in the AJAX payload below to simulate a background fetch.</p>
+            </div>
+            <span class="reset-tag">Auto-Resets on Refresh</span>
+          </div>
+          <textarea id="demo-mod3" rows="6">{
+  "method": "GET",
+  "url": "weather_api.php",
+  "city": "Coimbatore",
+  "unit": "Celsius"
+}</textarea>
+          <div class="btn-row">
+            <button class="btn-run" onclick="runAJAX('demo-mod3', 'out-mod3')">▶ Send Async Request</button>
+            <button class="btn-reset" onclick="resetDemo('demo-mod3', 'out-mod3')">↺ Reset Now</button>
+          </div>
+          <div class="output-area mono" id="out-mod3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE IV ==================== -->
+      <section id="mod4" class="module-section">
+        <div class="pill-row">
+          <span class="pill iae">IAE-III</span>
+          <span class="pill co">CO5 • Module IV</span>
+        </div>
+        <h2>Module IV: Java Server Pages (JSP)</h2>
+
+        <!-- Architecture & Lifecycle Diagram -->
+        <div class="diagram-card">
+          <h3>📐 Architecture Diagram: JSP Translation Lifecycle & Web MVC Paradigm</h3>
+          <svg viewBox="0 0 820 215" class="diagram-svg" role="img" aria-label="JSP Lifecycle and MVC Architecture">
+            <text x="200" y="22" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="12">JSP Translation &amp; Execution Lifecycle</text>
+            <rect x="20" y="42" width="105" height="45" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="72" y="68" text-anchor="middle" font-weight="bold" font-size="11" fill="#1e3a8a">index.jsp</text>
+
+            <line x1="125" y1="64" x2="155" y2="64" stroke="#334155" stroke-width="2" marker-end="url(#arr-m4)"/>
+            <rect x="155" y="42" width="115" height="45" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="212" y="62" text-anchor="middle" font-weight="bold" font-size="10" fill="#92400e">1. Translation</text>
+            <text x="212" y="76" text-anchor="middle" font-size="10" fill="#92400e">index_jsp.java</text>
+
+            <line x1="270" y1="64" x2="295" y2="64" stroke="#334155" stroke-width="2" marker-end="url(#arr-m4)"/>
+            <rect x="295" y="42" width="105" height="45" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="347" y="62" text-anchor="middle" font-weight="bold" font-size="10" fill="#166534">2. Compilation</text>
+            <text x="347" y="76" text-anchor="middle" font-size="10" fill="#166534">.class Bytecode</text>
+
+            <line x1="347" y1="87" x2="347" y2="115" stroke="#334155" stroke-width="2" marker-end="url(#arr-m4)"/>
+            <rect x="55" y="115" width="345" height="72" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+            <text x="227" y="138" text-anchor="middle" font-weight="bold" font-size="11" fill="#0f172a">3. Servlet Execution Phase</text>
+            <text x="227" y="158" text-anchor="middle" font-size="10" fill="#334155">jspInit() &rarr; _jspService(req, res) &rarr; jspDestroy()</text>
+            <text x="227" y="175" text-anchor="middle" font-size="10" fill="#1d4ed8">Streams Dynamic HTML to Browser</text>
+
+            <line x1="425" y1="15" x2="425" y2="200" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="2"/>
+
+            <text x="625" y="22" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="12">MVC Paradigm (JSP + Servlet + JavaBeans)</text>
+            <rect x="555" y="38" width="140" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="625" y="58" text-anchor="middle" font-weight="bold" font-size="11" fill="#92400e">Controller (Servlet)</text>
+            <text x="625" y="72" text-anchor="middle" font-size="9" fill="#92400e">Intercepts &amp; Routes Requests</text>
+
+            <line x1="585" y1="82" x2="525" y2="132" stroke="#334155" stroke-width="2" marker-end="url(#arr-m4)"/>
+            <line x1="665" y1="82" x2="725" y2="132" stroke="#334155" stroke-width="2" marker-end="url(#arr-m4)"/>
+
+            <rect x="445" y="132" width="155" height="55" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="522" y="155" text-anchor="middle" font-weight="bold" font-size="11" fill="#166534">Model (JavaBeans)</text>
+            <text x="522" y="172" text-anchor="middle" font-size="9" fill="#166534">Data + JDBC MySQL DB</text>
+
+            <rect x="650" y="132" width="150" height="55" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="725" y="155" text-anchor="middle" font-weight="bold" font-size="11" fill="#1e3a8a">View (JSP / JSF)</text>
+            <text x="725" y="172" text-anchor="middle" font-size="9" fill="#1e3a8a">UI Rendering Layer</text>
+
+            <defs>
+              <marker id="arr-m4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#334155"/></marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="topic-grid">
+          <div class="topic-card">
+            <h3>1. Overview & Basics</h3>
+            <p><strong>JSP (Java Server Pages)</strong> solves the difficulty of writing long <code>out.println()</code> HTML strings inside Java Servlets by allowing developers to write normal HTML and embed Java logic using 3 scripting tags:</p>
+            <pre class="code-ex">&lt;%! int visits = 0; %&gt;               &lt;!-- Declaration (class-level) --&gt;
+&lt;% visits++; %&gt;                      &lt;!-- Scriptlet (Java statements) --&gt;
+&lt;p&gt;Total Visits: &lt;%= visits %&gt;&lt;/p&gt;  &lt;!-- Expression (prints output) --&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>2. Architecture & Lifecycle</h3>
+            <p>Under the hood, every JSP page is automatically converted into a Java Servlet by the Web Container's JSP Engine:</p>
+            <ul>
+              <li><strong>5 Phases:</strong> (1) <em>Translation</em> (<code>page.jsp</code> &rarr; <code>page_jsp.java</code>) &rarr; (2) <em>Compilation</em> (<code>page_jsp.class</code>) &rarr; (3) <em>Initialization</em> (<code>jspInit()</code>) &rarr; (4) <em>Execution</em> (<code>_jspService(req, res)</code> per request) &rarr; (5) <em>Cleanup</em> (<code>jspDestroy()</code>).</li>
+            </ul>
+          </div>
+
+          <div class="topic-card">
+            <h3>3. Directives</h3>
+            <p>Directives send global translation-time instructions to the JSP compiler using <code>&lt;%@ directive attribute="value" %&gt;</code>:</p>
+            <ul>
+              <li><code>page</code>: Defines imports, content type, or error pages.</li>
+              <li><code>include</code>: Merges another static file at translation time.</li>
+              <li><code>taglib</code>: Imports custom tag libraries such as JSTL.</li>
+            </ul>
+            <pre class="code-ex">&lt;%@ page import="java.util.Date, java.sql.*" errorPage="err.jsp" %&gt;
+&lt;%@ include file="navbar.jsp" %&gt;
+&lt;%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>4. Actions</h3>
+            <p>JSP Standard Actions are XML-formatted tags executed at runtime to control request flow and interact with JavaBeans:</p>
+            <pre class="code-ex">&lt;jsp:include page="footer.jsp" /&gt;
+&lt;jsp:forward page="dashboard.jsp"&gt;
+  &lt;jsp:param name="role" value="student" /&gt;
+&lt;/jsp:forward&gt;
+&lt;jsp:useBean id="u" class="com.it.UserBean" /&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>5. Implicit Objects</h3>
+            <p>The JSP container automatically instantiates <strong>9 Implicit Objects</strong> inside <code>_jspService()</code> so developers can use them directly without declaring variables:</p>
+            <ul>
+              <li><code>request</code> (HttpServletRequest), <code>response</code> (HttpServletResponse), <code>out</code> (JspWriter), <code>session</code> (HttpSession), <code>application</code> (ServletContext), <code>config</code>, <code>pageContext</code>, <code>page</code>, and <code>exception</code>.</li>
+            </ul>
+            <pre class="code-ex">&lt;%
+  String name = request.getParameter("student");
+  session.setAttribute("loggedUser", name);
+  out.print("Session saved for " + name);
+%&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>6. JavaBeans</h3>
+            <p>A <strong>JavaBean</strong> is a reusable Java class that encapsulates data and follows three strict rules: (1) implements <code>Serializable</code>, (2) has a public no-argument constructor, and (3) provides private fields with public <code>getX()</code> and <code>setX()</code> methods.</p>
+            <pre class="code-ex">public class StudentBean implements java.io.Serializable {
+  private String name;
+  public StudentBean() {}
+  public String getName() { return name; }
+  public void setName(String name) { this.name = name; }
+}</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>7. MVC Paradigm & JSF Components</h3>
+            <ul>
+              <li><strong>MVC Paradigm:</strong> Decouples application layers: <strong>Model</strong> (JavaBeans + JDBC database logic), <strong>View</strong> (JSP/JSF UI presentation), and <strong>Controller</strong> (Servlet receiving requests and choosing the next view).</li>
+              <li><strong>JSF (JavaServer Faces) Components:</strong> Component-driven UI framework for Java EE offering stateful server-side UI tags (<code>&lt;h:form&gt;, &lt;h:inputText&gt;, &lt;h:commandButton&gt;</code>) with automatic event handling and validation.</li>
+            </ul>
+          </div>
+
+          <div class="topic-card">
+            <h3>8. Database Connectivity in JSP (JDBC)</h3>
+            <p>JSP connects to MySQL/Oracle databases via <strong>JDBC (Java Database Connectivity)</strong> in 6 standard steps:</p>
+            <pre class="code-ex">&lt;%@ page import="java.sql.*" %&gt;
+&lt;%
+  Class.forName("com.mysql.cj.jdbc.Driver");
+  Connection con = DriverManager.getConnection(
+      "jdbc:mysql://localhost:3306/college", "root", "pass");
+  PreparedStatement ps = con.prepareStatement("SELECT * FROM quiz");
+  ResultSet rs = ps.executeQuery();
+  while(rs.next()) { out.println(rs.getString("question")); }
+  con.close();
+%&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Interactive Demo 4 -->
+        <div class="demo-box">
+          <div class="demo-header">
+            <div>
+              <h3>🧪 Interactive Demo 4: JSP JavaBean & Quiz Score Evaluator</h3>
+              <p>Edit the <code>&lt;jsp:setProperty&gt;</code> values below to preview how JSP renders JavaBean data.</p>
+            </div>
+            <span class="reset-tag">Auto-Resets on Refresh</span>
+          </div>
+          <textarea id="demo-mod4" rows="6"><jsp:useBean id="quiz" class="com.it.QuizBean" />
+<jsp:setProperty name="quiz" property="studentName" value="Priya Dharshini" />
+<jsp:setProperty name="quiz" property="subject" value="23IT404 Web Tech" />
+<jsp:setProperty name="quiz" property="score" value="9" /></textarea>
+          <div class="btn-row">
+            <button class="btn-run" onclick="runJSP('demo-mod4', 'out-mod4')">▶ Compile & Render JSP</button>
+            <button class="btn-reset" onclick="resetDemo('demo-mod4', 'out-mod4')">↺ Reset Now</button>
+          </div>
+          <div class="output-area" id="out-mod4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE V ==================== -->
+      <section id="mod5" class="module-section">
+        <div class="pill-row">
+          <span class="pill iae">IAE-III</span>
+          <span class="pill co">CO6 • Module V</span>
+        </div>
+        <h2>Module V: XML and Web Services</h2>
+
+        <!-- Architecture Diagram -->
+        <div class="diagram-card">
+          <h3>📐 Architecture Diagram: SOA Web Services Triangle (UDDI, WSDL & SOAP)</h3>
+          <svg viewBox="0 0 820 220" class="diagram-svg" role="img" aria-label="Web Services Architecture SOAP WSDL UDDI">
+            <rect x="310" y="15" width="200" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="410" y="39" text-anchor="middle" font-weight="bold" font-size="13" fill="#92400e">UDDI Service Registry</text>
+            <text x="410" y="57" text-anchor="middle" font-size="10" fill="#334155">(Service Discovery Directory)</text>
+
+            <rect x="70" y="140" width="210" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="175" y="166" text-anchor="middle" font-weight="bold" font-size="13" fill="#1e3a8a">Service Provider</text>
+            <text x="175" y="185" text-anchor="middle" font-size="10" fill="#334155">Hosts Web Service &amp; WSDL</text>
+
+            <rect x="540" y="140" width="210" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="645" y="166" text-anchor="middle" font-weight="bold" font-size="13" fill="#166534">Service Requestor (Client)</text>
+            <text x="645" y="185" text-anchor="middle" font-size="10" fill="#334155">Consumes Service via SOAP</text>
+
+            <line x1="210" y1="140" x2="335" y2="73" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-w5)"/>
+            <text x="235" y="96" text-anchor="middle" font-weight="bold" font-size="11" fill="#b45309">1. Publish (WSDL)</text>
+
+            <line x1="485" y1="73" x2="610" y2="140" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr-w5)"/>
+            <text x="585" y="96" text-anchor="middle" font-weight="bold" font-size="11" fill="#15803d">2. Find / Lookup</text>
+
+            <line x1="540" y1="171" x2="280" y2="171" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-w5)"/>
+            <text x="410" y="161" text-anchor="middle" font-weight="bold" font-size="11" fill="#1d4ed8">3. Bind &amp; Invoke (SOAP XML over HTTP)</text>
+
+            <defs>
+              <marker id="arr-w5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#334155"/></marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="topic-grid">
+          <div class="topic-card">
+            <h3>1. XML Basics</h3>
+            <p><strong>XML (eXtensible Markup Language)</strong> is a text-based, hardware- and software-independent format for storing and exchanging structured data. Unlike HTML (which displays data using fixed tags), XML describes data using custom tags.</p>
+            <ul>
+              <li><strong>Syntax Rules:</strong> Must have an XML prolog, exactly one root element, case-sensitive tags, quoted attribute values, and properly nested closing tags.</li>
+            </ul>
+            <pre class="code-ex">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;student id="101"&gt;
+  &lt;name&gt;Anitha&lt;/name&gt;
+  &lt;dept&gt;IT&lt;/dept&gt;
+&lt;/student&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>2. Document Type Definition (DTD)</h3>
+            <p>A <strong>DTD</strong> defines the legal building blocks, element sequence, and attributes of an XML document using non-XML syntax (either internal inside <code>&lt;!DOCTYPE&gt;</code> or external in a <code>.dtd</code> file).</p>
+            <pre class="code-ex">&lt;!DOCTYPE student [
+  &lt;!ELEMENT student (name, dept)&gt;
+  &lt;!ELEMENT name (#PCDATA)&gt;
+  &lt;!ELEMENT dept (#PCDATA)&gt;
+  &lt;!ATTLIST student id CDATA #REQUIRED&gt;
+]&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>3. Parsers and Validation</h3>
+            <ul>
+              <li><strong>Well-Formed vs Valid:</strong> <em>Well-formed</em> XML follows XML syntax rules; <em>Valid</em> XML is well-formed AND conforms to a DTD or XML Schema.</li>
+              <li><strong>DOM Parser:</strong> Loads the entire XML file into a memory tree (supports random read/write access; high RAM usage).</li>
+              <li><strong>SAX Parser:</strong> Event-driven, sequential streaming parser triggering <code>startElement()</code> and <code>endElement()</code> callbacks (low RAM usage; read-only).</li>
+            </ul>
+          </div>
+
+          <div class="topic-card">
+            <h3>4. Namespaces & XML Schema (XSD)</h3>
+            <ul>
+              <li><strong>Namespaces:</strong> Prevent tag naming conflicts when merging XML vocabularies by binding a prefix to a unique URI via <code>xmlns:prefix="URI"</code>.</li>
+              <li><strong>Schema (XSD):</strong> Written in XML syntax; overcomes DTD limitations by supporting strong data types (<code>xs:string, xs:integer, xs:date</code>) and occurrence rules (<code>minOccurs, maxOccurs</code>).</li>
+            </ul>
+            <pre class="code-ex">&lt;xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;xs:element name="credits" type="xs:integer"/&gt;
+&lt;/xs:schema&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>5. XPath, XLink, XQuery & XSLT</h3>
+            <ul>
+              <li><strong>XPath:</strong> Path expression syntax to navigate XML elements/attributes (e.g., <code>/library/book[price&gt;500]/title</code>).</li>
+              <li><strong>XLink:</strong> Standardizes hyperlinks inside XML documents (<code>xlink:type="simple" xlink:href="..."</code>).</li>
+              <li><strong>XQuery & XSLT:</strong> <strong>XQuery</strong> queries XML databases using FLWOR expressions (<code>for, let, where, order by, return</code>). <strong>XSLT</strong> transforms XML documents into HTML or another XML structure.</li>
+            </ul>
+            <pre class="code-ex">&lt;!-- XSLT Transformation Rule --&gt;
+&lt;xsl:template match="/student"&gt;
+  &lt;h2&gt;&lt;xsl:value-of select="name"/&gt;&lt;/h2&gt;
+&lt;/xsl:template&gt;</pre>
+          </div>
+
+          <div class="topic-card">
+            <h3>6. Web Services: XML-RPC, WSDL, UDDI, SOAP & REST</h3>
+            <ul>
+              <li><strong>XML-RPC & SOAP:</strong> XML-RPC executes remote procedure calls using XML over HTTP. <strong>SOAP</strong> is a formal W3C XML messaging protocol structured into <code>&lt;Envelope&gt;, &lt;Header&gt;, &lt;Body&gt;</code>, and <code>&lt;Fault&gt;</code>.</li>
+              <li><strong>WSDL & UDDI:</strong> <strong>WSDL</strong> is an XML interface contract describing service methods, input/output types, and endpoint URL; <strong>UDDI</strong> is a global directory for publishing/discovering services.</li>
+              <li><strong>REST:</strong> Representational State Transfer—lightweight, stateless architecture operating over standard HTTP verbs (<code>GET, POST, PUT, DELETE</code>) using JSON or XML payloads.</li>
+            </ul>
+            <pre class="code-ex">// RESTful API Endpoint Example
+GET  /api/students/101   -&gt; Fetch student JSON
+POST /api/students       -&gt; Create new student</pre>
+          </div>
+        </div>
+
+        <!-- Interactive Demo 5 -->
+        <div class="demo-box">
+          <div class="demo-header">
+            <div>
+              <h3>🧪 Interactive Demo 5: SOAP XML Envelope Well-Formedness Validator</h3>
+              <p>Edit the SOAP XML request below (or intentionally mistype a closing tag) to test the XML parser.</p>
+            </div>
+            <span class="reset-tag">Auto-Resets on Refresh</span>
+          </div>
+          <textarea id="demo-mod5" rows="8"><?xml version="1.0"?>
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Body>
+    <GetCourseDetails>
+      <CourseCode>23IT404</CourseCode>
+      <Credits>4</Credits>
+    </GetCourseDetails>
+  </soap:Body>
+</soap:Envelope></textarea>
+          <div class="btn-row">
+            <button class="btn-run" onclick="runXML('demo-mod5', 'out-mod5')">▶ Parse & Validate XML</button>
+            <button class="btn-reset" onclick="resetDemo('demo-mod5', 'out-mod5')">↺ Reset Now</button>
+          </div>
+          <div class="output-area mono" id="out-mod5"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
